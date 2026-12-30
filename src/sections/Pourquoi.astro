@@ -1,0 +1,19 @@
+---
+import { textes } from '../contenu/textes';
+const { titre, arguments: raisons } = textes.pourquoi;
+---
+<section class="section" id="pourquoi">
+  <div class="cadre">
+    <h2>{titre}</h2>
+    <dl>{raisons.map((r) => <div><dt>{r.titre}</dt><dd>{r.texte}</dd></div>)}</dl>
+  </div>
+</section>
+<style>
+  .cadre { display: grid; grid-template-columns: 1fr 1.35fr; gap: 2.5rem clamp(2rem, 6vw, 7rem); align-items: start; }
+  h2 { position: sticky; top: calc(var(--entete) + 2.5rem); }
+  dl > div { padding-block: 1.35rem; border-bottom: 1px solid var(--trait); }
+  dl > div:first-child { padding-top: .3rem; }
+  dt { font-size: clamp(1.2rem, 1.8vw, 1.5rem); font-weight: 660; line-height: 1.25; letter-spacing: -.01em; }
+  dd { margin-top: .35rem; color: var(--texte-doux); }
+  @media (max-width: 52rem) { .cadre { grid-template-columns: 1fr; } h2 { position: static; } }
+</style>

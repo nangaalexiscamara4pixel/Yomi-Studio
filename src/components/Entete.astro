@@ -1,0 +1,69 @@
+---
+import Logo from './Logo.astro';
+import BoutonWhatsApp from './BoutonWhatsApp.astro';
+interface Props { message?: string }
+const { message } = Astro.props;
+const liens = [
+  ['Accueil', '/'],
+  ['Nos divisions', '/#divisions'],
+  ['Nos services', '/#services'],
+  ['Nos réalisations', '/#realisations'],
+  ['Nos offres', '/#offres'],
+  ['Contact', '/#contact'],
+];
+---
+<header class="entete">
+  <div class="cadre barre">
+    <a href="/" class="marque" aria-label="Yomi Studio, accueil"><Logo /></a>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="navigation">
+      <span class="visuellement-cache">Menu</span><i></i><i></i>
+    </button>
+    <nav id="navigation" aria-label="Navigation principale">
+      <ul>{liens.map(([t, h]) => <li><a href={h}>{t}</a></li>)}</ul>
+      <BoutonWhatsApp message={message}>Parlons de votre projet</BoutonWhatsApp>
+    </nav>
+  </div>
+</header>
+<style>
+  .entete { position: sticky; top: 0; z-index: 50; height: var(--entete); background: var(--encre); color: var(--blanc); }
+  .barre { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; }
+  .marque { text-decoration: none; padding-block: .6rem; }
+  nav, ul { display: flex; align-items: center; }
+  nav { gap: clamp(1rem, 2vw, 2rem); }
+  ul { gap: clamp(.9rem, 1.7vw, 1.75rem); }
+  li a { text-decoration: none; font-size: .97rem; font-weight: 500; padding-block: .6rem; white-space: nowrap; background: linear-gradient(var(--feu), var(--feu)) 0 85% / 0 2px no-repeat; transition: background-size .3s var(--fluide); }
+  li a:hover { background-size: 100% 2px; }
+  nav :global(.bouton) { min-height: 2.75rem; padding: .5rem 1rem; font-size: .97rem; white-space: nowrap; }
+  .menu { display: none; }
+  @media (max-width: 68rem) {
+    .menu { display: grid; place-content: center; gap: 8px; width: 3rem; height: 3rem; margin-right: -.6rem; background: none; border: 0; }
+    .menu i { display: block; width: 26px; height: 2.5px; background: var(--blanc); transition: transform .3s var(--fluide); }
+    .menu[aria-expanded='true'] i:nth-of-type(1) { transform: translateY(5.25px) rotate(45deg); }
+    .menu[aria-expanded='true'] i:nth-of-type(2) { transform: translateY(-5.25px) rotate(-45deg); }
+    nav {
+      position: fixed; inset: var(--entete) 0 0; flex-direction: column; align-items: stretch; justify-content: space-between; gap: 2rem;
+      padding: 1rem var(--marge) max(1.5rem, env(safe-area-inset-bottom)); background: var(--encre); overflow-y: auto;
+      visibility: hidden; clip-path: inset(0 0 100% 0); transition: clip-path .4s var(--fluide), visibility 0s .4s;
+    }
+    nav.ouvert { visibility: visible; clip-path: inset(0); transition: clip-path .4s var(--fluide); }
+    ul { flex-direction: column; align-items: stretch; gap: 0; }
+    li a { display: block; padding-block: .85rem; font-size: 1.6rem; font-weight: 650; font-stretch: 115%; letter-spacing: -.02em; border-bottom: 1px solid var(--trait-nuit); background: none; }
+    nav :global(.bouton) { min-height: 3.5rem; font-size: 1.05rem; }
+  }
+</style>
+<script>
+  const bouton = document.querySelector<HTMLButtonElement>('.menu')!;
+  const nav = document.querySelector<HTMLElement>('#navigation')!;
+  const basculer = (ouvert: boolean) => {
+    bouton.setAttribute('aria-expanded', String(ouvert));
+    nav.classList.toggle('ouvert', ouvert);
+    document.documentElement.style.overflow = ouvert ? 'hidden' : '';
+    document.querySelectorAll<HTMLElement>('main, footer, .flottant').forEach((e) => (e.inert = ouvert));
+  };
+  bouton.addEventListener('click', () => basculer(bouton.getAttribute('aria-expanded') !== 'true'));
+  nav.addEventListener('click', (e) => { if ((e.target as Element).closest('a')) basculer(false); });
+  addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && nav.classList.contains('ouvert')) { basculer(false); bouton.focus(); }
+  });
+  matchMedia('(min-width: 68.01rem)').addEventListener('change', () => basculer(false));
+</script>

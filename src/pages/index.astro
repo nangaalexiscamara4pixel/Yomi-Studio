@@ -1,0 +1,32 @@
+---
+import Page from '../layouts/Page.astro';
+import Hero from '../sections/Hero.astro';
+import Presentation from '../sections/Presentation.astro';
+import Divisions from '../sections/Divisions.astro';
+import Services from '../sections/Services.astro';
+import Realisations from '../sections/Realisations.astro';
+import Pourquoi from '../sections/Pourquoi.astro';
+import Processus from '../sections/Processus.astro';
+import Offres from '../sections/Offres.astro';
+import Faq from '../sections/Faq.astro';
+import Contact from '../sections/Contact.astro';
+import { seo } from '../contenu/site';
+import { faq } from '../contenu/faq';
+const donnees = [{
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.reponse } })),
+}];
+---
+<Page titre={seo.titre} description={seo.description} donnees={donnees}>
+  <Hero />
+  <Presentation />
+  <Divisions />
+  <Services />
+  <Realisations />
+  <Pourquoi />
+  <Processus />
+  <Offres />
+  <Faq />
+  <Contact />
+</Page>

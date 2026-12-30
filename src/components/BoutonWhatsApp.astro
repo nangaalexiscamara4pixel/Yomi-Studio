@@ -1,0 +1,9 @@
+---
+import Icone from './Icone.astro';
+import { lienWhatsApp } from '../contenu/whatsapp';
+interface Props { message?: string; variante?: '' | 'fonce' | 'trace' }
+const { message, variante = '' } = Astro.props;
+---
+<a class:list={['bouton', variante]} href={lienWhatsApp(message)} target="_blank" rel="noopener">
+  <Icone nom="whatsapp" /><span><slot /></span><span class="visuellement-cache"> (ouvre WhatsApp)</span>
+</a>

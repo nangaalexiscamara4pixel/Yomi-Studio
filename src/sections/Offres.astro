@@ -1,0 +1,38 @@
+---
+import BoutonWhatsApp from '../components/BoutonWhatsApp.astro';
+import { textes } from '../contenu/textes';
+import { offres } from '../contenu/offres';
+---
+<section class="section" id="offres">
+  <div class="cadre">
+    <h2>{textes.offres.titre}</h2>
+    <div class="grille">
+      {offres.map((o) => (
+        <article>
+          <h3>{o.nom}</h3>
+          <p class="pour">{o.pour}</p>
+          <div class="contenu"><p>{o.intro}</p><ul>{o.contenu.map((c) => <li>{c}</li>)}</ul></div>
+          <BoutonWhatsApp message={o.messageWhatsApp} variante="fonce">{o.bouton}</BoutonWhatsApp>
+        </article>
+      ))}
+    </div>
+    <p class="mention">{textes.offres.mention}</p>
+  </div>
+</section>
+<style>
+  .grille { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: auto auto 1fr auto; margin-top: clamp(2.5rem, 5vw, 4rem); border: 2px solid var(--encre); border-radius: var(--rayon); overflow: hidden; }
+  article { display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 0; padding: clamp(1.5rem, 2.6vw, 2.5rem); }
+  article + article { border-left: 2px solid var(--encre); }
+  h3 { font-size: clamp(1.5rem, 2.3vw, 2.1rem); }
+  .pour { margin-top: .9rem; font-size: 1.1rem; line-height: 1.45; }
+  .contenu { margin: 1.6rem 0 2rem; color: var(--texte-doux); }
+  .contenu p { margin-bottom: .3rem; }
+  li { padding-block: .6rem; border-top: 1px solid var(--trait); color: var(--encre); font-weight: 500; }
+  .mention { max-width: 52rem; margin-top: 2.2rem; font-size: clamp(1.08rem, 1.4vw, 1.25rem); }
+  @media (max-width: 64rem) {
+    .grille { grid-template: none / 1fr; }
+    article { display: block; }
+    article + article { border-left: 0; border-top: 2px solid var(--encre); }
+    article :global(.bouton) { width: 100%; }
+  }
+</style>

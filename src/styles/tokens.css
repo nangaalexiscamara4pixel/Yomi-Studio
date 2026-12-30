@@ -1,0 +1,38 @@
+/* ============================================================
+   CHARTE GRAPHIQUE — couleurs et typographie de tout le site.
+   Modifiez ces valeurs quand la charte définitive sera prête.
+   ============================================================ */
+:root {
+  /* Marque */
+  --encre: #2a0b18;          /* fond foncé et texte principal */
+  --encre-2: #401628;        /* surfaces sur fond foncé */
+  --feu: #ff5a2e;            /* accent : boutons, repères */
+  --feu-clair: #ff7a55;      /* accent au survol */
+  --blanc: #ffffff;
+  --brume: #f7f1f3;          /* fond clair alterné */
+  --texte-doux: #6a4d59;     /* texte secondaire sur fond clair */
+  --texte-doux-nuit: #dcc3cd;/* texte secondaire sur fond foncé */
+  --trait: #e4d6dc;
+  --trait-nuit: #5a2f41;
+  --erreur: #b3170c;
+
+  /* Divisions (fonds papier du plateau) */
+  --immo: #82b4e2;           --immo-clair: #cfe3f6;
+  --fast-food: #f5a623;      --fast-food-clair: #ffe2a6;
+  --cosmetic: #ec9dab;       --cosmetic-clair: #fad7dd;
+  --school: #63bb8e;         --school-clair: #c9ead8;
+
+  /* Typographie */
+  --police: 'Mona Sans Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* Mesures */
+  --marge: clamp(1.25rem, 5vw, 5rem);
+  --section: clamp(4.5rem, 9vw, 8.5rem);
+  --entete: 4.5rem;
+  --rayon: 6px;
+  --fluide: cubic-bezier(.2, .8, .2, 1);
+}
+[data-division='immo'] { --ton: var(--immo); --ton-clair: var(--immo-clair); }
+[data-division='fast-food'] { --ton: var(--fast-food); --ton-clair: var(--fast-food-clair); }
+[data-division='cosmetic'] { --ton: var(--cosmetic); --ton-clair: var(--cosmetic-clair); }
+[data-division='school'] { --ton: var(--school); --ton-clair: var(--school-clair); }

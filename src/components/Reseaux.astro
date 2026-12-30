@@ -1,0 +1,15 @@
+---
+import { site } from '../contenu/site';
+const liens = Object.entries(site.reseaux);
+const dev = import.meta.env.DEV;
+const visibles = liens.filter(([, url]) => url || dev);
+---
+{visibles.length > 0 && (
+  <ul class="reseaux">
+    {visibles.map(([nom, url]) => <li>{url ? <a href={url} target="_blank" rel="noopener">{nom}</a> : <span class="a-completer">{nom} : à compléter</span>}</li>)}
+  </ul>
+)}
+<style>
+  .reseaux { display: flex; flex-wrap: wrap; gap: .4rem 1.1rem; margin-top: .6rem; }
+  a { display: inline-block; padding-block: .4rem; font-weight: 600; text-underline-offset: .3em; }
+</style>

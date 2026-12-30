@@ -1,0 +1,94 @@
+---
+import '@fontsource-variable/mona-sans/wdth.css';
+import police from '@fontsource-variable/mona-sans/files/mona-sans-latin-wdth-normal.woff2?url';
+import '../styles/tokens.css';
+import '../styles/base.css';
+import Entete from '../components/Entete.astro';
+import Pied from '../components/Pied.astro';
+import Icone from '../components/Icone.astro';
+import { site, seo } from '../contenu/site';
+import { divisions } from '../contenu/divisions';
+import { lienWhatsApp, numero, numeroValide } from '../contenu/whatsapp';
+
+interface Props { titre: string; description: string; message?: string; donnees?: object[]; indexer?: boolean }
+const { titre, description, message, donnees = [], indexer = true } = Astro.props;
+const canonique = new URL(Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '/'), Astro.site).href;
+const partage = new URL('/partage.jpg', Astro.site).href;
+const profils = Object.values(site.reseaux).filter(Boolean);
+const entreprise = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  '@id': new URL('/#entreprise', Astro.site).href,
+  name: site.nom,
+  url: new URL('/', Astro.site).href,
+  description: seo.description,
+  image: partage,
+  areaServed: ['Guinée', 'Côte d’Ivoire', 'Sénégal', 'Togo', 'Bénin', 'Cameroun'].map((name) => ({ '@type': 'Country', name })),
+  knowsLanguage: 'fr',
+  department: divisions.map((d) => ({ '@type': 'Organization', name: d.nom, description: d.specialite, url: new URL(`/${d.slug}`, Astro.site).href })),
+  ...(numeroValide && { telephone: `+${numero}` }),
+  ...(site.email && { email: site.email }),
+  ...(profils.length && { sameAs: profils }),
+};
+const json = (o: object) => JSON.stringify(o).replace(/</g, '\\u003c');
+---
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titre}</title>
+    <meta name="description" content={description} />
+    {indexer ? <link rel="canonical" href={canonique} /> : <meta name="robots" content="noindex" />}
+    <meta name="theme-color" content="#2a0b18" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.nom} />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:title" content={titre} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonique} />
+    <meta property="og:image" content={partage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Yomi Studio : contenus publicitaires et communication digitale" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preload" href={police} as="font" type="font/woff2" crossorigin />
+    {[entreprise, ...donnees].map((d) => <script is:inline type="application/ld+json" set:html={json(d)} />)}
+  </head>
+  <body>
+    <a class="evitement" href="#contenu">Aller au contenu</a>
+    <Entete message={message} />
+    {import.meta.env.DEV && !numeroValide && (
+      <p class="alerte-dev">Visible en local uniquement : numéro WhatsApp à compléter dans src/contenu/site.ts</p>
+    )}
+    <main id="contenu" tabindex="-1"><slot /></main>
+    <Pied />
+    <a class="flottant" href={lienWhatsApp(message)} target="_blank" rel="noopener" aria-label="Discuter sur WhatsApp"><Icone nom="whatsapp" /></a>
+  </body>
+</html>
+<style>
+  main:focus { outline: none; }
+  .evitement { position: fixed; top: .75rem; left: .75rem; z-index: 60; padding: .7rem 1rem; background: var(--blanc); color: var(--encre); transform: translateY(-200%); }
+  .evitement:focus { transform: none; }
+  .alerte-dev { padding: .5rem 1rem; background: #fff2b8; text-align: center; font-size: .9rem; }
+  .flottant {
+    position: fixed; right: max(1rem, env(safe-area-inset-right)); bottom: max(1rem, env(safe-area-inset-bottom)); z-index: 40;
+    display: grid; place-items: center; width: 3.5rem; height: 3.5rem; border-radius: 50%; background: var(--feu); color: var(--encre);
+    box-shadow: 0 6px 20px rgb(42 11 24 / .28); transition: transform .3s var(--fluide), opacity .3s, visibility .3s;
+  }
+  .flottant:hover { transform: scale(1.07); }
+  .flottant.masque { opacity: 0; visibility: hidden; transform: translateY(1rem); }
+  .flottant svg { width: 1.8rem; height: 1.8rem; }
+</style>
+<script>
+  // Le bouton flottant s'efface là où un bouton WhatsApp est déjà sous les yeux.
+  const flottant = document.querySelector('.flottant')!;
+  const visibles = new Set<Element>();
+  const veille = new IntersectionObserver((entrees) => {
+    entrees.forEach((e) => (e.isIntersecting ? visibles.add(e.target) : visibles.delete(e.target)));
+    flottant.classList.toggle('masque', visibles.size > 0);
+  }, { rootMargin: '0px 0px -15% 0px' });
+  document.querySelectorAll('[data-sans-flottant]').forEach((e) => veille.observe(e));
+</script>

@@ -1,0 +1,16 @@
+---
+import Page from '../layouts/Page.astro';
+import BoutonWhatsApp from '../components/BoutonWhatsApp.astro';
+---
+<Page titre="Page introuvable | Yomi Studio" description="Cette page n’existe pas ou a été déplacée." indexer={false}>
+  <section class="section nuit"><div class="cadre">
+    <h1>Cette page n’est pas au programme.</h1>
+    <p class="chapeau">L’adresse a peut-être changé. Revenez à l’accueil ou écrivez-nous, nous vous orienterons.</p>
+    <div class="actions"><a class="bouton" href="/">Retour à l’accueil</a><BoutonWhatsApp variante="trace">Discuter sur WhatsApp</BoutonWhatsApp></div>
+  </div></section>
+</Page>
+<style>
+  section { min-height: 60vh; }
+  h1 { font-size: clamp(2.2rem, 5.5vw, 4.8rem); max-width: 14ch; }
+  .chapeau { margin: 1.4rem 0 2rem; }
+</style>

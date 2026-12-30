@@ -1,0 +1,86 @@
+---
+import { Image } from 'astro:assets';
+import Page from '../layouts/Page.astro';
+import BoutonWhatsApp from '../components/BoutonWhatsApp.astro';
+import Realisations from '../sections/Realisations.astro';
+import Processus from '../sections/Processus.astro';
+import Contact from '../sections/Contact.astro';
+import { divisions, type Division } from '../contenu/divisions';
+
+export function getStaticPaths() {
+  return divisions.map((d) => ({ params: { division: d.slug }, props: { d } }));
+}
+const { d } = Astro.props as { d: Division };
+const autres = divisions.filter((x) => x.id !== d.id);
+const racine = (chemin: string) => new URL(chemin, Astro.site).href;
+const donnees = [
+  { '@context': 'https://schema.org', '@type': 'Service', name: d.nom, serviceType: d.specialite, description: d.seo.description, url: racine(`/${d.slug}`), provider: { '@id': racine('/#entreprise') } },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Accueil', item: racine('/') },
+    { '@type': 'ListItem', position: 2, name: d.nom, item: racine(`/${d.slug}`) },
+  ] },
+];
+---
+<Page titre={d.seo.titre} description={d.seo.description} message={d.messageWhatsApp} donnees={donnees}>
+  <section class="ouverture" data-division={d.id} data-sans-flottant>
+    <div class="texte">
+      <nav aria-label="Fil d’Ariane"><a href="/#divisions">Toutes les divisions</a></nav>
+      <h1>{d.nom}<span>{d.specialite}</span></h1>
+      <p>{d.accroche}</p>
+      <div class="actions">
+        <BoutonWhatsApp variante="fonce" message={d.messageWhatsApp}>Parler de mon projet</BoutonWhatsApp>
+        <a class="bouton trace" href="#realisations">Voir les vidéos</a>
+      </div>
+    </div>
+    <Image class="visuel" src={d.image} alt={d.alt} widths={[480, 720, 900]} sizes="(max-width: 52rem) 100vw, 50vw" loading="eager" fetchpriority="high" quality={82} />
+  </section>
+
+  <section class="section" data-division={d.id}>
+    <div class="cadre">
+      <h2>Ce que {d.nom} change pour vous</h2>
+      <div class="approche">{d.approche.map((a) => <div><h3>{a.titre}</h3><p>{a.texte}</p></div>)}</div>
+      <div class="listes">
+        <div class="prestations"><h2>Nos prestations</h2><ul>{d.prestations.map((p) => <li>{p}</li>)}</ul></div>
+        <div class="publics"><h2>Pour qui ?</h2><ul>{d.publics.map((p) => <li>{p}</li>)}</ul></div>
+      </div>
+    </div>
+  </section>
+
+  <Realisations division={d.id} />
+  <Processus />
+  <Contact division={d.id} message={d.messageWhatsApp} />
+
+  <nav class="autres" aria-label="Autres divisions">
+    {autres.map((a) => <a data-division={a.id} href={`/${a.slug}`}><strong>{a.nom}</strong><span>{a.specialite}</span></a>)}
+  </nav>
+</Page>
+<style>
+  .ouverture { display: grid; grid-template-columns: 1fr 1fr; background: var(--ton-clair); }
+  .texte { align-self: center; padding: 3rem clamp(1.5rem, 4vw, 4rem) 3.5rem max(var(--marge), calc((100vw - 92rem) / 2 + var(--marge))); }
+  .texte nav a { display: inline-block; padding-block: .5rem; font-weight: 560; text-underline-offset: .3em; }
+  h1 { margin-top: 1rem; font-size: clamp(2.7rem, 6.4vw, 6.4rem); font-weight: 760; letter-spacing: -.045em; line-height: .93; }
+  h1 span { display: block; margin-top: .9rem; font-size: clamp(1.15rem, 1.7vw, 1.6rem); font-stretch: 104%; font-weight: 620; letter-spacing: -.01em; line-height: 1.2; }
+  .texte > p { margin: 1.2rem 0 2rem; max-width: 34rem; font-size: clamp(1.1rem, 1.5vw, 1.35rem); line-height: 1.45; }
+  .visuel { width: 100%; height: min(calc(100svh - var(--entete)), 52rem); min-height: 34rem; object-fit: cover; object-position: 50% 78%; }
+  .approche { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem clamp(1.5rem, 3vw, 3rem); margin-top: clamp(2.2rem, 4vw, 3.5rem); }
+  .approche div { padding-top: 1.4rem; border-top: 10px solid var(--ton); }
+  .approche h3 { font-size: clamp(1.3rem, 1.9vw, 1.7rem); }
+  .approche p { margin-top: .7rem; color: var(--texte-doux); }
+  .listes { display: grid; grid-template-columns: 1.6fr 1fr; gap: 3rem clamp(2rem, 5vw, 5rem); margin-top: clamp(3.5rem, 7vw, 6rem); }
+  .listes h2 { font-size: clamp(1.5rem, 2.4vw, 2.1rem); margin-bottom: 1.2rem; }
+  .listes li { padding-block: .85rem; border-top: 1px solid var(--trait); font-size: 1.1rem; line-height: 1.35; }
+  .prestations ul { display: grid; grid-template-columns: 1fr 1fr; column-gap: 2rem; }
+  .prestations li { font-weight: 600; }
+  .publics li { color: var(--texte-doux); }
+  .autres { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .autres a { display: grid; gap: .3rem; padding: clamp(1.6rem, 3.2vw, 3rem) var(--marge); background: var(--ton-clair); text-decoration: none; transition: background-color .25s; }
+  .autres a:hover { background: var(--ton); }
+  .autres a:focus-visible { outline-color: var(--encre); outline-offset: -6px; }
+  .autres strong { font-size: clamp(1.4rem, 2.2vw, 2rem); font-stretch: 118%; font-weight: 720; letter-spacing: -.03em; line-height: 1.1; }
+  @media (max-width: 52rem) {
+    .ouverture, .approche, .listes, .autres { grid-template-columns: minmax(0, 1fr); }
+    .texte { padding: 1.5rem var(--marge) 2.2rem; }
+    .visuel { height: auto; min-height: 0; aspect-ratio: 1; object-position: 50% 82%; }
+  }
+  @media (max-width: 34rem) { .prestations ul { grid-template-columns: 1fr; } }
+</style>

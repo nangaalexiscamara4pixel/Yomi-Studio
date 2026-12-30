@@ -1,0 +1,42 @@
+---
+import BoutonWhatsApp from '../components/BoutonWhatsApp.astro';
+import { textes } from '../contenu/textes';
+const { titre, etapes } = textes.processus;
+---
+<section class="section" id="processus">
+  <div class="cadre">
+    <h2>{titre}</h2>
+    <ol>
+      {etapes.map((e, i) => (
+        <li class:list={{ nous: e.qui !== 'Vous' }}>
+          <span class="rang">{i + 1}</span>
+          <h3>{e.titre}</h3>
+          <p>{e.texte}</p>
+          <span class="qui">{e.qui === 'Vous' ? 'C’est à vous' : 'C’est à nous'}</span>
+        </li>
+      ))}
+    </ol>
+    <BoutonWhatsApp>Présenter mon besoin</BoutonWhatsApp>
+  </div>
+</section>
+<style>
+  section { background: var(--brume); }
+  ol { display: grid; grid-template-columns: repeat(4, 1fr); margin: clamp(2.5rem, 5vw, 4rem) 0 2.8rem; }
+  li { position: relative; padding: 0 1.75rem 0 0; }
+  .rang { position: relative; display: flex; align-items: center; margin-bottom: 1.4rem; }
+  .rang { font-size: 1.25rem; font-weight: 760; color: var(--blanc); }
+  .rang { width: 3.25rem; height: 3.25rem; justify-content: center; border-radius: 50%; background: var(--encre); }
+  .nous .rang { background: var(--feu); color: var(--encre); }
+  li:not(:last-child)::before { content: ''; position: absolute; left: 3.25rem; right: 0; top: 1.625rem; height: 2px; background: var(--encre); }
+  h3 { font-size: clamp(1.25rem, 1.7vw, 1.5rem); font-stretch: 108%; }
+  p { margin-top: .6rem; color: var(--texte-doux); }
+  .qui { display: inline-block; margin-top: .8rem; font-weight: 640; }
+  @media (max-width: 60rem) {
+    ol { grid-template-columns: 1fr; }
+    li { padding: 0 0 2.2rem 4.75rem; }
+    li:last-child { padding-bottom: 0; }
+    .rang { position: absolute; left: 0; top: 0; z-index: 1; }
+    li:not(:last-child)::before { left: calc(1.625rem - 1px); right: auto; top: 3.25rem; bottom: 0; width: 2px; height: auto; }
+    h3 { padding-top: .35rem; }
+  }
+</style>

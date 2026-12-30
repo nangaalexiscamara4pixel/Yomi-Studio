@@ -1,0 +1,149 @@
+---
+import Icone from '../components/Icone.astro';
+import BoutonWhatsApp from '../components/BoutonWhatsApp.astro';
+import Reseaux from '../components/Reseaux.astro';
+import { textes, pays } from '../contenu/textes';
+import { site } from '../contenu/site';
+import { divisions, type DivisionId } from '../contenu/divisions';
+import { services } from '../contenu/services';
+import { baseWhatsApp } from '../contenu/whatsapp';
+interface Props { division?: DivisionId; message?: string }
+const { division, message } = Astro.props;
+const dev = import.meta.env.DEV;
+---
+<section class="section" id="contact" data-sans-flottant>
+  <div class="cadre">
+    <div class="gauche">
+      <h2>{textes.contact.titre}</h2>
+      <p class="intro">{textes.contact.texte}</p>
+      <figure>
+        <figcaption>Aperçu de votre message</figcaption>
+        <p class="bulle" id="apercu-message"></p>
+      </figure>
+      <div class="direct">
+        <p>Vous préférez écrire directement ?</p>
+        <BoutonWhatsApp variante="fonce" message={message}>Ouvrir WhatsApp</BoutonWhatsApp>
+        {site.email ? <a class="mail" href={`mailto:${site.email}`}>{site.email}</a> : dev && <span class="a-completer">Adresse e-mail : à compléter</span>}
+        <Reseaux />
+      </div>
+    </div>
+    {/* Sans JavaScript, le formulaire envoie tout de même la description du besoin à WhatsApp (champ « text »). */}
+    <form action={baseWhatsApp} method="get" target="_blank">
+      <p class="legende">Les champs marqués d’un * sont nécessaires.</p>
+      <div class="champ"><label for="nom">Nom et prénom *</label><input id="nom" type="text" autocomplete="name" maxlength="80" required data-erreur="Indiquez votre nom et prénom." /></div>
+      <div class="champ"><label for="entreprise">Entreprise ou marque</label><input id="entreprise" type="text" autocomplete="organization" maxlength="80" /></div>
+      <div class="champ"><label for="pays">Pays *</label>
+        <select id="pays" required data-erreur="Choisissez votre pays."><option value="">Choisir</option>{pays.map((p) => <option>{p}</option>)}</select></div>
+      <div class="champ"><label for="telephone">Numéro WhatsApp</label><input id="telephone" type="tel" autocomplete="tel" inputmode="tel" maxlength="24" placeholder="+224 …" data-erreur="Vérifiez le numéro : au moins 7 chiffres, avec l’indicatif du pays." /></div>
+      <div class="champ"><label for="division">Division concernée</label>
+        <select id="division"><option value="">Je ne sais pas encore</option>{divisions.map((d) => <option value={d.nom} selected={d.id === division}>{d.nom} ({d.secteur})</option>)}</select></div>
+      <div class="champ"><label for="service">Service recherché *</label>
+        <select id="service" required data-erreur="Choisissez un service."><option value="">Choisir</option>{services.map((s) => <option>{s.titre}</option>)}</select></div>
+      <div class="champ large"><label for="besoin">Votre besoin *</label><textarea id="besoin" name="text" rows="5" maxlength="1200" required minlength="10" data-erreur="Décrivez votre besoin en quelques mots (10 caractères au minimum)." placeholder="Ex. : une vidéo pour présenter mon nouveau menu"></textarea></div>
+      <div class="large envoi">
+        <button class="bouton" type="submit"><Icone nom="whatsapp" /> Envoyer ma demande sur WhatsApp</button>
+        <p class="note">Rien n’est enregistré sur ce site. Votre message part uniquement quand vous l’envoyez dans WhatsApp.</p>
+        <div class="retour" role="status"></div>
+      </div>
+    </form>
+  </div>
+</section>
+<style>
+  section { background: var(--feu); }
+  .cadre { display: grid; grid-template-columns: 1fr 1.2fr; gap: 3rem clamp(2rem, 5vw, 6rem); align-items: start; }
+  .gauche { display: grid; gap: 1.4rem; }
+  .intro { font-size: clamp(1.1rem, 1.4vw, 1.25rem); line-height: 1.5; max-width: 32rem; }
+  figure { margin-top: .6rem; max-width: 30rem; }
+  figcaption { margin-bottom: .5rem; font-weight: 640; }
+  .bulle { position: relative; padding: 1rem 1.2rem; background: var(--blanc); border-radius: 4px 16px 16px 16px; white-space: pre-line; line-height: 1.5; font-size: 1rem; }
+  .direct { display: grid; justify-items: start; gap: .7rem; margin-top: .8rem; }
+  .mail { font-weight: 640; text-underline-offset: .3em; padding-block: .4rem; overflow-wrap: anywhere; }
+  form { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem 1.1rem; padding: clamp(1.3rem, 3vw, 2.6rem); background: var(--blanc); border-radius: var(--rayon); }
+  .legende, .large { grid-column: 1 / -1; }
+  .legende { font-size: .95rem; color: var(--texte-doux); }
+  .champ { display: grid; align-content: start; gap: .35rem; min-width: 0; }
+  label { font-weight: 620; }
+  input, select, textarea { width: 100%; min-height: 3.1rem; padding: .65rem .85rem; border: 1.5px solid #9c7f8b; border-radius: var(--rayon); background: var(--blanc); font-size: 1rem; line-height: 1.4; }
+  select { appearance: none; padding-right: 2.4rem; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232a0b18' stroke-width='2.5'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") right .8rem center / 1.1rem no-repeat var(--blanc); }
+  textarea { resize: vertical; }
+  ::placeholder { color: #7d626d; opacity: 1; }
+  :is(input, select, textarea):hover { border-color: var(--encre); }
+  :is(input, select, textarea):focus-visible { outline-offset: 1px; border-color: var(--encre); }
+  [aria-invalid='true'] { border-color: var(--erreur); }
+  form :global(.erreur) { color: var(--erreur); font-size: .92rem; line-height: 1.35; font-weight: 560; }
+  .envoi { display: grid; gap: .8rem; }
+  .note { font-size: .92rem; color: var(--texte-doux); }
+  .retour:empty { display: none; }
+  .retour { padding: 1rem; background: var(--brume); border-radius: var(--rayon); }
+  .retour :global(a), .retour :global(button) { padding: .3rem 0; border: 0; background: none; font-weight: 660; text-decoration: underline; text-underline-offset: .3em; color: inherit; }
+  @media (max-width: 60rem) { .cadre { grid-template-columns: minmax(0, 1fr); } figure { display: none; } }
+  @media (max-width: 34rem) { form { grid-template-columns: minmax(0, 1fr); margin-inline: calc(var(--marge) * -.4); } }
+</style>
+<script>
+  type Champ = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
+  const form = document.querySelector<HTMLFormElement>('#contact form')!;
+  const apercu = document.querySelector<HTMLElement>('#apercu-message')!;
+  const retour = form.querySelector<HTMLElement>('.retour')!;
+  const champs = [...form.querySelectorAll<Champ>('input, select, textarea')];
+  const valeur = (id: string) => form.querySelector<Champ>(`#${id}`)!.value.trim();
+  form.noValidate = true;
+
+  const composer = () => {
+    const nom = valeur('nom');
+    const lignes = [
+      ['Entreprise', valeur('entreprise')],
+      ['Pays', valeur('pays')],
+      ['WhatsApp', valeur('telephone')],
+      ['Division', valeur('division')],
+      ['Service', valeur('service')],
+    ].filter(([, v]) => v).map(([l, v]) => `${l} : ${v}`);
+    const besoin = valeur('besoin');
+    return [
+      nom ? `Bonjour Yomi Studio, je suis ${nom}. Je souhaite recevoir un devis.` : 'Bonjour Yomi Studio, je souhaite recevoir un devis.',
+      lignes.join('\n'),
+      besoin && `Mon besoin : ${besoin}`,
+    ].filter(Boolean).join('\n\n');
+  };
+  const rafraichir = () => (apercu.textContent = composer());
+
+  const verifier = (c: Champ) => {
+    // Un texte fait uniquement d'espaces ne compte pas ; minlength n'est pas contrôlé par le navigateur sur une valeur préremplie.
+    const court = c.id === 'besoin' && c.value.trim().length < 10;
+    const chiffres = c.id === 'telephone' && c.value.trim() !== '' && !/^[+(]?\d[\d\s().-]{6,}$/.test(c.value.trim());
+    const valide = c.validity.valid && !(c.required && !c.value.trim()) && !court && !chiffres;
+    const id = `erreur-${c.id}`;
+    let msg = document.getElementById(id);
+    if (valide) { msg?.remove(); c.removeAttribute('aria-invalid'); c.removeAttribute('aria-describedby'); return true; }
+    if (!msg) { msg = document.createElement('span'); msg.id = id; msg.className = 'erreur'; c.after(msg); }
+    msg.textContent = c.dataset.erreur ?? 'Vérifiez ce champ.';
+    c.setAttribute('aria-invalid', 'true');
+    c.setAttribute('aria-describedby', id);
+    return false;
+  };
+
+  form.addEventListener('input', (e) => {
+    rafraichir();
+    retour.replaceChildren();
+    const c = e.target as Champ;
+    if (c.getAttribute('aria-invalid')) verifier(c);
+  });
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const invalides = champs.filter((c) => !verifier(c));
+    if (invalides.length) { invalides[0].focus(); return; }
+    const message = composer();
+    const url = `${form.action}?text=${encodeURIComponent(message)}`;
+    window.open(url, '_blank', 'noopener');
+
+    // Solutions de secours si WhatsApp ne s'ouvre pas.
+    const lien = Object.assign(document.createElement('a'), { href: url, target: '_blank', rel: 'noopener', textContent: 'rouvrir WhatsApp' });
+    const copier = Object.assign(document.createElement('button'), { type: 'button', textContent: 'copier le message' });
+    copier.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(message); copier.textContent = 'message copié'; }
+      catch { copier.textContent = 'copie impossible sur ce navigateur'; }
+    });
+    retour.replaceChildren('Votre message est prêt dans WhatsApp : il ne reste qu’à appuyer sur Envoyer. Rien ne s’est ouvert ? Vous pouvez ', lien, ' ou ', copier, '.');
+  });
+  addEventListener('pageshow', rafraichir);
+  rafraichir();
+</script>

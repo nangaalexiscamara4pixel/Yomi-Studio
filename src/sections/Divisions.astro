@@ -1,0 +1,49 @@
+---
+import { Image } from 'astro:assets';
+import BoutonWhatsApp from '../components/BoutonWhatsApp.astro';
+import { textes } from '../contenu/textes';
+import { divisions } from '../contenu/divisions';
+---
+<section class="divisions" id="divisions">
+  <div class="cadre titre">
+    <h2>{textes.divisions.titre}</h2>
+    <p class="chapeau">{textes.divisions.texte}</p>
+  </div>
+  {divisions.map((d) => (
+    <article data-division={d.id} aria-labelledby={`titre-${d.id}`}>
+      <Image class="visuel" src={d.image} alt={d.alt} widths={[480, 720, 900]} sizes="(max-width: 52rem) 100vw, 46vw" quality={80} />
+      <div class="texte">
+        <h3 id={`titre-${d.id}`}>{d.nom}</h3>
+        <p class="accroche">{d.accroche}</p>
+        <ul>{d.prestations.map((p) => <li>{p}</li>)}</ul>
+        <div class="actions">
+          <a class="bouton fonce" href={`/${d.slug}`}>Découvrir cette division<span class="visuellement-cache"> : {d.nom}</span></a>
+          <BoutonWhatsApp variante="trace" message={d.messageWhatsApp}>En parler sur WhatsApp</BoutonWhatsApp>
+        </div>
+      </div>
+    </article>
+  ))}
+</section>
+<style>
+  .titre { display: grid; gap: 1.2rem; padding-bottom: clamp(2.5rem, 5vw, 4.5rem); }
+  h2 { max-width: 17ch; }
+  article { display: grid; grid-template-columns: 46% 1fr; background: var(--ton-clair); }
+  article:nth-of-type(even) { grid-template-columns: 1fr 46%; }
+  article:nth-of-type(even) .visuel { order: 2; }
+  .visuel { width: 100%; height: 100%; min-height: 38rem; max-height: 46rem; object-fit: cover; object-position: 50% 78%; }
+  .texte { align-self: center; padding: clamp(2.5rem, 5vw, 5rem) clamp(1.5rem, 6vw, 7rem); }
+  h3 { font-size: clamp(2.6rem, 6vw, 5.4rem); font-weight: 760; letter-spacing: -.04em; line-height: .95; }
+  .accroche { margin-top: 1.4rem; font-size: clamp(1.15rem, 1.6vw, 1.45rem); line-height: 1.4; max-width: 34rem; }
+  .texte ul { display: grid; grid-template-columns: 1fr 1fr; gap: 0 2rem; margin: 1.8rem 0 2.2rem; max-width: 42rem; }
+  .texte li { padding-block: .65rem; border-top: 1px solid rgb(42 11 24 / .22); font-weight: 500; line-height: 1.35; }
+  @media (min-width: 52.01rem) and (min-height: 46rem) {
+    article { position: sticky; top: var(--entete); }
+  }
+  @media (max-width: 52rem) {
+    article, article:nth-of-type(even) { grid-template-columns: minmax(0, 1fr); }
+    article:nth-of-type(even) .visuel { order: 0; }
+    .visuel { min-height: 0; max-height: none; aspect-ratio: 1; object-position: 50% 82%; }
+    .texte { padding: 2rem var(--marge) 3rem; }
+  }
+  @media (max-width: 34rem) { .texte ul { grid-template-columns: 1fr; } }
+</style>

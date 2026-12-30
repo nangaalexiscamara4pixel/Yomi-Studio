@@ -1,0 +1,12 @@
+---
+import { site } from '../contenu/site';
+---
+{site.logoClair
+  ? <img class="logo-image" src={site.logoClair} alt={site.nom} height="36" />
+  : <span class="logo"><b>YOMI</b><span>STUDIO</span></span>}
+<style>
+  .logo { display: inline-flex; gap: .38em; font-size: 1.3rem; line-height: 1; letter-spacing: -.01em; color: var(--blanc); }
+  b { font-weight: 850; font-stretch: 125%; }
+  .logo span { font-weight: 420; font-stretch: 75%; letter-spacing: .04em; }
+  .logo-image { height: 2.25rem; width: auto; }
+</style>

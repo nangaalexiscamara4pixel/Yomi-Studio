@@ -1,0 +1,163 @@
+---
+import { getImage } from 'astro:assets';
+import Icone from '../components/Icone.astro';
+import BoutonWhatsApp from '../components/BoutonWhatsApp.astro';
+import { textes } from '../contenu/textes';
+import { divisions, type DivisionId } from '../contenu/divisions';
+import { realisations, demonstrations, afficherDemonstrations } from '../contenu/realisations';
+
+interface Props { division?: DivisionId }
+const { division } = Astro.props;
+const concernees = divisions.filter((d) => !division || d.id === division);
+
+const elements = (
+  await Promise.all(
+    concernees.map(async (d) => {
+      const reelles = realisations.filter((r) => r.division === d.id).map((r) => ({ ...r, d, demo: false }));
+      if (reelles.length || !afficherDemonstrations) return reelles;
+      const apercu = await getImage({ src: d.image, width: 540, quality: 76 });
+      return [{ ...demonstrations[d.id], division: d.id, apercu: apercu.src, description: undefined, youtube: undefined, d, demo: true }];
+    })
+  )
+).flat();
+const avecDemos = elements.some((e) => e.demo);
+const message = division ? concernees[0].messageWhatsApp : undefined;
+---
+<section class="section nuit" id="realisations">
+  <div class="cadre">
+    <div class="tete">
+      <div>
+        <h2>{division ? `Nos vidéos ${concernees[0].nom}` : textes.realisations.titre}</h2>
+        <p class="chapeau">{division ? concernees[0].resume : textes.realisations.texte}</p>
+      </div>
+      {!division && (
+        <div class="filtres" role="group" aria-label="Filtrer les réalisations par secteur">
+          <button type="button" aria-pressed="true" data-filtre="tout">Tout voir</button>
+          {divisions.map((d) => <button type="button" aria-pressed="false" data-filtre={d.id}>{d.secteur}</button>)}
+        </div>
+      )}
+    </div>
+    <ul class:list={['galerie', { seule: division }]}>
+      {elements.map((e) => (
+        <li data-division={e.division}>
+          <button type="button" class="carte" data-video={e.video} data-youtube={e.youtube} data-titre={e.titre} data-demo={e.demo ? '' : undefined}>
+            <span class="ecran">
+              <img src={e.apercu} alt="" width="540" height="960" loading="lazy" decoding="async" />
+              {e.demo && <span class="etiquette">Démonstration</span>}
+              <span class="lecture"><Icone nom="lecture" /></span>
+            </span>
+            <span class="visuellement-cache">Lire la vidéo : </span>
+            <strong>{e.titre}</strong>
+            <span class="detail">{e.demo ? 'Vidéo réelle à venir' : e.description ?? e.d.nom}</span>
+          </button>
+        </li>
+      ))}
+    </ul>
+    <p class="vide" aria-live="polite" hidden={elements.length > 0}>{textes.realisations.vide}</p>
+    <div class="suite">
+      <p>{avecDemos ? 'Les vidéos marquées « Démonstration » sont des animations d’illustration, pas des projets clients. Pour voir des vidéos du studio, écrivez-nous.' : 'Vous avez une idée proche de ces vidéos ? Parlons-en.'}</p>
+      <BoutonWhatsApp message={message ?? 'Bonjour Yomi Studio, j’aimerais voir des exemples de vos vidéos publicitaires pour mon secteur d’activité.'}>{avecDemos ? 'Demander des exemples' : 'Discuter de ma vidéo'}</BoutonWhatsApp>
+    </div>
+  </div>
+  <dialog aria-labelledby="titre-lecteur">
+    <div class="barre"><p id="titre-lecteur"></p><button type="button" class="fermer" aria-label="Fermer la vidéo"><Icone nom="fermer" /></button></div>
+    <div class="scene"></div>
+    <p class="etat" role="status"></p>
+  </dialog>
+</section>
+<style>
+  .tete { display: grid; gap: 2rem; }
+  .chapeau { margin-top: 1.1rem; }
+  .filtres { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .filtres button { min-height: 2.9rem; padding: .5rem 1.1rem; border: 1px solid var(--trait-nuit); border-radius: 99px; background: none; color: var(--blanc); font-weight: 560; transition: background-color .2s, color .2s; }
+  .filtres button:hover { border-color: var(--blanc); }
+  .filtres button[aria-pressed='true'] { background: var(--blanc); border-color: var(--blanc); color: var(--encre); }
+  .galerie { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2.2rem clamp(.8rem, 1.6vw, 1.5rem); margin-top: 2.5rem; }
+  .galerie.seule { grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 19rem)); }
+  li[hidden] { display: none; }
+  .carte { display: grid; width: 100%; padding: 0; border: 0; background: none; color: inherit; text-align: left; line-height: 1.35; }
+  .ecran { position: relative; display: block; margin-bottom: .9rem; aspect-ratio: 9 / 16; overflow: hidden; border-radius: var(--rayon); background: var(--ton); }
+  .ecran img, .ecran :global(video) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .lecture { position: absolute; left: .9rem; bottom: .9rem; display: grid; place-items: center; width: 3.25rem; height: 3.25rem; border-radius: 50%; background: var(--encre); color: var(--blanc); transition: background-color .2s, color .2s, transform .3s var(--fluide); }
+  .lecture svg { width: 1.5rem; height: 1.5rem; }
+  .carte:hover .lecture { background: var(--feu); color: var(--encre); transform: scale(1.08); }
+  .etiquette { position: absolute; z-index: 1; top: .75rem; left: .75rem; padding: .25rem .65rem; border-radius: 4px; background: var(--blanc); color: var(--encre); font-size: .85rem; font-weight: 650; }
+  .detail { color: var(--texte-doux-nuit); font-size: .95rem; }
+  .vide { margin-top: 1rem; font-size: 1.15rem; max-width: 38rem; }
+  .suite { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem 3rem; margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--trait-nuit); }
+  .suite p { max-width: 38rem; color: var(--texte-doux-nuit); }
+
+  dialog { margin: auto; padding: 0; border: 0; width: min(94vw, calc((100dvh - 10rem) * 9 / 16)); min-width: min(94vw, 19rem); background: var(--encre-2); color: var(--blanc); border-radius: var(--rayon); overflow: hidden; }
+  dialog.paysage { width: min(94vw, 64rem); }
+  dialog::backdrop { background: rgb(20 4 11 / .86); }
+  .barre { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .4rem .4rem .4rem 1rem; font-weight: 600; line-height: 1.3; }
+  .fermer { display: grid; place-items: center; flex: none; width: 3rem; height: 3rem; border: 0; background: none; color: inherit; }
+  .fermer svg { width: 1.5rem; height: 1.5rem; }
+  .scene :global(video), .scene :global(iframe) { display: block; width: 100%; max-height: calc(100dvh - 10rem); aspect-ratio: 9 / 16; border: 0; background: #000; }
+  .paysage .scene :global(video), .paysage .scene :global(iframe) { aspect-ratio: 16 / 9; }
+  .etat { padding: .6rem 1rem; min-height: 4rem; line-height: 1.4; font-size: .92rem; color: var(--texte-doux-nuit); }
+  @media (max-width: 52rem) { .galerie { grid-template-columns: repeat(2, minmax(0, 1fr)); } .suite :global(.bouton) { width: 100%; } }
+</style>
+<script>
+  const section = document.querySelector<HTMLElement>('#realisations');
+  if (section) {
+    const dialogue = section.querySelector('dialog')!;
+    const scene = section.querySelector<HTMLElement>('.scene')!;
+    const etat = section.querySelector<HTMLElement>('.etat')!;
+    const titre = section.querySelector<HTMLElement>('#titre-lecteur')!;
+    const cartes = [...section.querySelectorAll<HTMLElement>('.galerie > li')];
+    const vide = section.querySelector<HTMLElement>('.vide')!;
+
+    // Filtres
+    const filtres = [...section.querySelectorAll<HTMLButtonElement>('[data-filtre]')];
+    filtres.forEach((f) => f.addEventListener('click', () => {
+      filtres.forEach((x) => x.setAttribute('aria-pressed', String(x === f)));
+      cartes.forEach((c) => (c.hidden = f.dataset.filtre !== 'tout' && c.dataset.division !== f.dataset.filtre));
+      vide.hidden = cartes.some((c) => !c.hidden);
+    }));
+
+    // Lecteur : la vidéo n'est téléchargée qu'à l'ouverture.
+    section.querySelectorAll<HTMLButtonElement>('.carte').forEach((carte) => {
+      carte.addEventListener('click', () => {
+        const { video, youtube, titre: nom, demo } = carte.dataset;
+        const note = demo === undefined ? '' : 'Démonstration, pas une réalisation client.';
+        titre.textContent = nom ?? '';
+        etat.textContent = 'Chargement de la vidéo…';
+        dialogue.classList.remove('paysage');
+        if (youtube) {
+          const cadre = document.createElement('iframe');
+          cadre.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(youtube)}?autoplay=1&rel=0`;
+          cadre.title = nom ?? 'Vidéo';
+          cadre.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
+          cadre.allowFullscreen = true;
+          cadre.onload = () => (etat.textContent = note);
+          scene.replaceChildren(cadre);
+        } else {
+          const v = document.createElement('video');
+          Object.assign(v, { controls: true, playsInline: true, autoplay: true, loop: demo !== undefined });
+          v.onloadedmetadata = () => dialogue.classList.toggle('paysage', v.videoWidth > v.videoHeight);
+          v.onloadeddata = () => (etat.textContent = note);
+          v.onerror = () => (etat.textContent = 'La vidéo n’a pas pu être chargée. Vérifiez votre connexion, puis réessayez.');
+          v.src = video ?? '';
+          scene.replaceChildren(v);
+        }
+        dialogue.showModal();
+      });
+
+      // Aperçu animé au survol (souris uniquement)
+      if (carte.dataset.video && matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) {
+        const ecran = carte.querySelector('.ecran')!;
+        carte.addEventListener('pointerenter', () => {
+          const v = document.createElement('video');
+          Object.assign(v, { muted: true, loop: true, playsInline: true, src: carte.dataset.video });
+          v.oncanplay = () => { ecran.querySelector('img')!.after(v); v.play().catch(() => {}); };
+          const arreter = () => { v.oncanplay = null; v.pause(); v.remove(); v.removeAttribute('src'); };
+          carte.addEventListener('pointerleave', arreter, { once: true });
+        });
+      }
+    });
+    section.querySelector('.fermer')!.addEventListener('click', () => dialogue.close());
+    dialogue.addEventListener('click', (e) => { if (e.target === dialogue) dialogue.close(); });
+    dialogue.addEventListener('close', () => scene.replaceChildren());
+  }
+</script>
