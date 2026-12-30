@@ -19,7 +19,9 @@ const elements = (
       return [{ ...demonstrations[d.id], division: d.id, apercu: apercu.src, description: undefined, youtube: undefined, d, demo: true }];
     })
   )
-).flat();
+)
+  .flat()
+  .sort((a, b) => Number(a.demo) - Number(b.demo)); // les vraies réalisations d’abord
 const avecDemos = elements.some((e) => e.demo);
 const message = division ? concernees[0].messageWhatsApp : undefined;
 ---
@@ -37,7 +39,7 @@ const message = division ? concernees[0].messageWhatsApp : undefined;
         </div>
       )}
     </div>
-    <ul class:list={['galerie', { seule: division }]}>
+    <ul class:list={['galerie', { seule: elements.length < 3 }]}>
       {elements.map((e) => (
         <li data-division={e.division}>
           <button type="button" class="carte" data-video={e.video} data-youtube={e.youtube} data-titre={e.titre} data-demo={e.demo ? '' : undefined}>

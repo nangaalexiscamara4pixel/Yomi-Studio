@@ -1,5 +1,5 @@
 ---
-import { Image } from 'astro:assets';
+import VisuelDivision from '../components/VisuelDivision.astro';
 import BoutonWhatsApp from '../components/BoutonWhatsApp.astro';
 import { textes } from '../contenu/textes';
 import { divisions } from '../contenu/divisions';
@@ -11,7 +11,7 @@ import { divisions } from '../contenu/divisions';
   </div>
   {divisions.map((d) => (
     <article data-division={d.id} aria-labelledby={`titre-${d.id}`}>
-      <Image class="visuel" src={d.image} alt={d.alt} widths={[480, 720, 900]} sizes="(max-width: 52rem) 100vw, 46vw" quality={80} />
+      <VisuelDivision class="visuel" d={d} tailles="(max-width: 52rem) 100vw, 46vw" />
       <div class="texte">
         <h3 id={`titre-${d.id}`}>{d.nom}</h3>
         <p class="accroche">{d.accroche}</p>

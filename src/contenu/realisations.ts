@@ -23,12 +23,34 @@ export interface Realisation {
 }
 
 export const realisations: Realisation[] = [
-  // {
-  //   division: 'immo',
-  //   titre: 'Visite d’un appartement témoin',
-  //   video: '/videos/immo-appartement.mp4',
-  //   apercu: '/videos/immo-appartement.jpg',
-  // },
+  {
+    division: 'cosmetic',
+    titre: 'La beauté commence avec vous',
+    video: '/videos/cosmetic-la-beaute-commence.mp4',
+    apercu: '/videos/cosmetic-la-beaute-commence.webp',
+    description: 'Présentation de l’univers Yomi Cosmétique',
+  },
+  {
+    division: 'cosmetic',
+    titre: 'La beauté au quotidien',
+    video: '/videos/cosmetic-beaute-au-quotidien.mp4',
+    apercu: '/videos/cosmetic-beaute-au-quotidien.webp',
+    description: 'Les produits d’une routine beauté',
+  },
+  {
+    division: 'cosmetic',
+    titre: 'Cinq minutes pour moi',
+    video: '/videos/cosmetic-cinq-minutes.mp4',
+    apercu: '/videos/cosmetic-cinq-minutes.webp',
+    description: 'Une pause au milieu des notifications',
+  },
+  {
+    division: 'cosmetic',
+    titre: 'Prenez soin de vous',
+    video: '/videos/cosmetic-prenez-soin-de-vous.mp4',
+    apercu: '/videos/cosmetic-prenez-soin-de-vous.webp',
+    description: 'Soins, maquillage et parfum',
+  },
 ];
 
 /**

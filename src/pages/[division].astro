@@ -1,5 +1,5 @@
 ---
-import { Image } from 'astro:assets';
+import VisuelDivision from '../components/VisuelDivision.astro';
 import Page from '../layouts/Page.astro';
 import BoutonWhatsApp from '../components/BoutonWhatsApp.astro';
 import Realisations from '../sections/Realisations.astro';
@@ -32,7 +32,7 @@ const donnees = [
         <a class="bouton trace" href="#realisations">Voir les vidéos</a>
       </div>
     </div>
-    <Image class="visuel" src={d.image} alt={d.alt} widths={[480, 720, 900]} sizes="(max-width: 52rem) 100vw, 50vw" loading="eager" fetchpriority="high" quality={82} />
+    <VisuelDivision class="visuel" d={d} tailles="(max-width: 52rem) 100vw, 50vw" prioritaire />
   </section>
 
   <section class="section" data-division={d.id}>

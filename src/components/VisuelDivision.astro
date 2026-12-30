@@ -1,0 +1,20 @@
+---
+/** Visuel d'une division : son personnage s'il existe, sinon l'image de plateau. */
+import { Image } from 'astro:assets';
+import type { Division } from '../contenu/divisions';
+interface Props { d: Division; tailles: string; prioritaire?: boolean; class?: string; [attribut: string]: unknown }
+const { d, tailles, prioritaire = false, class: classe, ...reste } = Astro.props;
+const chargement = prioritaire ? ({ loading: 'eager', fetchpriority: 'high' } as const) : ({ loading: 'lazy' } as const);
+---
+{d.personnage ? (
+  <div class:list={[classe, 'plateau-personnage']} {...reste}>
+    <Image src={d.personnage.image} alt={d.personnage.alt} widths={[480, 720, 1024]} sizes={tailles} quality={82} {...chargement} />
+  </div>
+) : (
+  <Image class={classe} src={d.image} alt={d.alt} widths={[480, 720, 900]} sizes={tailles} quality={81} {...chargement} {...reste} />
+)}
+<style>
+  .plateau-personnage { position: relative; overflow: hidden; background: radial-gradient(circle at 50% 38%, #fff 0, var(--ton-clair) 34%, var(--ton) 78%); }
+  /* L'image va jusqu'en bas du cadre : le personnage n'est jamais coupé dans le vide. */
+  .plateau-personnage img { position: absolute; left: 50%; bottom: 0; height: 94%; width: auto; max-width: none; transform: translateX(-50%); }
+</style>

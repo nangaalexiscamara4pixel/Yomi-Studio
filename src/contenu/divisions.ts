@@ -2,6 +2,7 @@ import type { ImageMetadata } from 'astro';
 import immo from '../assets/divisions/immo.jpg';
 import food from '../assets/divisions/fast-food.jpg';
 import cosmetic from '../assets/divisions/cosmetic.jpg';
+import personnageCosmetic from '../assets/divisions/cosmetic-personnage.webp';
 import school from '../assets/divisions/school.jpg';
 
 export type DivisionId = 'immo' | 'fast-food' | 'cosmetic' | 'school';
@@ -16,6 +17,8 @@ export interface Division {
   secteur: string;
   image: ImageMetadata;
   alt: string;
+  /** Personnage de la division, sur fond transparent. Facultatif : remplace l'image de plateau. */
+  personnage?: { image: ImageMetadata; alt: string };
   accroche: string;
   specialite: string;
   resume: string;
@@ -103,6 +106,10 @@ export const divisions: Division[] = [
     secteur: 'Cosmétique',
     image: cosmetic,
     alt: 'Flacon compte-gouttes, pot de crème et tube de soin sur un podium rose',
+    personnage: {
+      image: personnageCosmetic,
+      alt: 'Le personnage de Yomi Cosmétique : une femme souriante au bandeau orange et à la robe violette',
+    },
     accroche: 'Faites rayonner votre marque avec des contenus créatifs qui valorisent vos produits.',
     specialite: 'Communication beauté et soins personnels',
     resume: 'Pour présenter vos produits et vos gammes avec l’élégance que votre marque mérite.',
