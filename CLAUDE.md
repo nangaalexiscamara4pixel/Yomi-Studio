@@ -18,13 +18,13 @@ Site vitrine commercial en français (Astro, statique). Le mode d'emploi est dan
 
 Un plateau de studio : quatre fonds papier colorés, un par division, suspendus à un rail dans la première section. Fond « encre » (lie-de-vin), accent « feu » (orange), police Mona Sans large pour les titres.
 
-## État au 30 décembre 2026
+## État au 31 décembre 2026
 
-Fait : toutes les sections, les quatre pages de division, le formulaire vers WhatsApp, le numéro WhatsApp, et pour Yomi Cosmetic quatre vidéos réelles et le personnage.
+Fait : toutes les sections, les quatre pages de division, le formulaire vers WhatsApp, le numéro WhatsApp, et les vidéos réelles avec personnage de Yomi Cosmetic (4), Yomi Fast Food (3) et Yomi School (3, nombre choisi par le client).
 
 Reste à faire :
 
-1. Vidéos de Yomi Immo, Yomi Fast Food et Yomi School, et leurs personnages s'ils existent.
+1. Vidéos de Yomi Immo (aucune fournie pour l'instant) et son personnage (images dans le dossier « Yomi Immo » des vidéos du client).
 2. E-mail et liens des réseaux sociaux dans `src/contenu/site.ts`.
 3. Logo et couleurs définitifs.
 4. Test sur un vrai téléphone, dont l'envoi d'un message WhatsApp.

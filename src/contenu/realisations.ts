@@ -51,6 +51,48 @@ export const realisations: Realisation[] = [
     apercu: '/videos/cosmetic-prenez-soin-de-vous.webp',
     description: 'Soins, maquillage et parfum',
   },
+  {
+    division: 'fast-food',
+    titre: 'Envie de bien manger ?',
+    video: '/videos/fast-food-envie-de-bien-manger.mp4',
+    apercu: '/videos/fast-food-envie-de-bien-manger.webp',
+    description: 'Bienvenue chez Yomi Fast Food',
+  },
+  {
+    division: 'fast-food',
+    titre: 'Une petite faim ?',
+    video: '/videos/fast-food-petite-faim.mp4',
+    apercu: '/videos/fast-food-petite-faim.webp',
+    description: 'De la fringale à la commande',
+  },
+  {
+    division: 'fast-food',
+    titre: 'Le défi du repas gourmand',
+    video: '/videos/fast-food-defi-repas-gourmand.mp4',
+    apercu: '/videos/fast-food-defi-repas-gourmand.webp',
+    description: 'Un repas à partager, en duo',
+  },
+  {
+    division: 'school',
+    titre: 'Excel : RECHERCHEV',
+    video: '/videos/school-excel-recherchev.mp4',
+    apercu: '/videos/school-excel-recherchev.webp',
+    description: 'Retrouver un prix dans un tableau',
+  },
+  {
+    division: 'school',
+    titre: 'Power BI : CALCULATE',
+    video: '/videos/school-power-bi-calculate.mp4',
+    apercu: '/videos/school-power-bi-calculate.webp',
+    description: 'La fonction expliquée par l’exemple',
+  },
+  {
+    division: 'school',
+    titre: '5 choses que l’IA peut faire pour toi',
+    video: '/videos/school-ia-cinq-choses.mp4',
+    apercu: '/videos/school-ia-cinq-choses.webp',
+    description: 'Rédiger, organiser, analyser, créer, apprendre',
+  },
 ];
 
 /**

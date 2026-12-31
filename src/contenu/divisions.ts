@@ -1,9 +1,11 @@
 import type { ImageMetadata } from 'astro';
 import immo from '../assets/divisions/immo.jpg';
 import food from '../assets/divisions/fast-food.jpg';
+import personnageFood from '../assets/divisions/fast-food-personnage.webp';
 import cosmetic from '../assets/divisions/cosmetic.jpg';
 import personnageCosmetic from '../assets/divisions/cosmetic-personnage.webp';
 import school from '../assets/divisions/school.jpg';
+import personnageSchool from '../assets/divisions/school-personnage.webp';
 
 export type DivisionId = 'immo' | 'fast-food' | 'cosmetic' | 'school';
 
@@ -73,6 +75,10 @@ export const divisions: Division[] = [
     secteur: 'Restauration / Fast Food',
     image: food,
     alt: 'Double burger généreux avec fromage fondant et cornet de frites, sur fond jaune',
+    personnage: {
+      image: personnageFood,
+      alt: 'Le personnage de Yomi Fast Food : une hôtesse souriante en tablier orange, les bras ouverts',
+    },
     accroche: 'Faites saliver vos futurs clients avant même leur première commande.',
     specialite: 'Promotion des restaurants et activités alimentaires',
     resume: 'Pour donner envie de vos plats, annoncer vos offres et faire connaître votre adresse.',
@@ -143,6 +149,10 @@ export const divisions: Division[] = [
     secteur: 'Éducation / Formation',
     image: school,
     alt: 'Pile de livres surmontée d’une toque de diplômé, avec crayons et pomme, sur fond vert',
+    personnage: {
+      image: personnageSchool,
+      alt: 'Le personnage de Yomi School : un présentateur souriant en gilet orange, la main tendue',
+    },
     accroche: 'Transformez vos connaissances en contenus éducatifs clairs, créatifs et engageants.',
     specialite: 'Contenus éducatifs et formation',
     resume: 'Pour transmettre un savoir, expliquer un sujet ou présenter une formation avec clarté.',
