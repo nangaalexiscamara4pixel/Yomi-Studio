@@ -1,32 +1,23 @@
 ---
 import Icone from '../components/Icone.astro';
-import BoutonWhatsApp from '../components/BoutonWhatsApp.astro';
-import Reseaux from '../components/Reseaux.astro';
+import Coordonnees from '../components/Coordonnees.astro';
 import { textes, pays } from '../contenu/textes';
-import { site } from '../contenu/site';
 import { divisions, type DivisionId } from '../contenu/divisions';
 import { services } from '../contenu/services';
-import { baseWhatsApp, lienVers, numeros } from '../contenu/whatsapp';
+import { baseWhatsApp } from '../contenu/whatsapp';
 interface Props { division?: DivisionId; message?: string }
 const { division, message } = Astro.props;
-const dev = import.meta.env.DEV;
 ---
 <section class="section" id="contact" data-sans-flottant>
   <div class="cadre">
     <div class="gauche">
       <h2>{textes.contact.titre}</h2>
       <p class="intro">{textes.contact.texte}</p>
+      <Coordonnees message={message} />
       <figure>
         <figcaption>Aperçu de votre message</figcaption>
         <p class="bulle" id="apercu-message"></p>
       </figure>
-      <div class="direct">
-        <p>Vous préférez écrire directement ?</p>
-        <BoutonWhatsApp variante="fonce" message={message}>Ouvrir WhatsApp</BoutonWhatsApp>
-        <ul class="numeros">{numeros.map((n) => <li><a href={lienVers(n, message)} target="_blank" rel="noopener"><span class="visuellement-cache">WhatsApp : </span>{n}</a></li>)}</ul>
-        {site.email ? <a class="mail" href={`mailto:${site.email}`}>{site.email}</a> : dev && <span class="a-completer">Adresse e-mail : à compléter</span>}
-        <Reseaux />
-      </div>
     </div>
     {/* Sans JavaScript, le formulaire envoie tout de même la description du besoin à WhatsApp (champ « text »). */}
     <form action={baseWhatsApp} method="get" target="_blank">
@@ -57,10 +48,6 @@ const dev = import.meta.env.DEV;
   figure { margin-top: .6rem; max-width: 30rem; }
   figcaption { margin-bottom: .5rem; font-weight: 640; }
   .bulle { position: relative; padding: 1rem 1.2rem; background: var(--blanc); border-radius: 4px 16px 16px 16px; white-space: pre-line; line-height: 1.5; font-size: 1rem; }
-  .direct { display: grid; justify-items: start; gap: .7rem; margin-top: .8rem; }
-  .numeros { display: flex; flex-wrap: wrap; gap: .2rem 1.5rem; }
-  .numeros a { display: inline-block; padding-block: .4rem; font-size: 1.15rem; font-weight: 680; white-space: nowrap; text-underline-offset: .3em; }
-  .mail { font-weight: 640; text-underline-offset: .3em; padding-block: .4rem; overflow-wrap: anywhere; }
   form { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem 1.1rem; padding: clamp(1.3rem, 3vw, 2.6rem); background: var(--blanc); border-radius: var(--rayon); }
   .legende, .large { grid-column: 1 / -1; }
   .legende { font-size: .95rem; color: var(--texte-doux); }

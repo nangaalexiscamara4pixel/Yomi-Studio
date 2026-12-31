@@ -9,7 +9,7 @@ import { offres } from '../contenu/offres';
     <div class="grille">
       {offres.map((o) => (
         <article>
-          <div class="tete"><h3>{o.nom}</h3><p class="prix">{o.prix}</p></div>
+          <div class="tete"><h3>{o.nom}</h3><p class="prix">{o.prix}{o.periode && <span> {o.periode}</span>}</p></div>
           <p class="pour">{o.pour}</p>
           <div class="contenu"><p>{o.intro}</p><ul>{o.contenu.map((c) => <li>{c}</li>)}</ul></div>
           <BoutonWhatsApp message={o.messageWhatsApp} variante="fonce">{o.bouton}</BoutonWhatsApp>
@@ -26,7 +26,8 @@ import { offres } from '../contenu/offres';
   /* Le titre tient sur une ligne, à la même taille pour les trois offres. */
   .tete { container-type: inline-size; }
   h3 { white-space: nowrap; font-size: min(1.7rem, 7.2cqi); font-stretch: 100%; letter-spacing: -.03em; }
-  .prix { margin-top: .7rem; white-space: nowrap; font-size: min(2.7rem, 13cqi); font-stretch: 118%; font-weight: 760; letter-spacing: -.045em; line-height: 1; }
+  .prix { margin-top: .7rem; white-space: nowrap; font-size: min(2.4rem, 11cqi); font-stretch: 118%; font-weight: 760; letter-spacing: -.045em; line-height: 1; }
+  .prix span { margin-left: .25em; font-size: .42em; font-stretch: 100%; font-weight: 600; letter-spacing: 0; }
   .pour { margin-top: .9rem; font-size: 1.1rem; line-height: 1.45; }
   .contenu { margin: 1.6rem 0 2rem; color: var(--texte-doux); }
   .contenu p { margin-bottom: .3rem; }

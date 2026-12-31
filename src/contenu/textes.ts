@@ -64,7 +64,7 @@ export const textes = {
   faq: { titre: 'Vos questions, nos réponses' },
   contact: {
     titre: 'Parlons de votre projet',
-    texte: 'Remplissez ces quelques champs : votre message WhatsApp se rédige tout seul. Vous le relisez, puis vous l’envoyez.',
+    texte: 'Contactez-nous directement, ou remplissez le formulaire : votre message WhatsApp se rédige tout seul, vous n’avez plus qu’à l’envoyer.',
   },
 };
 
