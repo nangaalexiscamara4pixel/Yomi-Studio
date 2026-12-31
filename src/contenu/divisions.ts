@@ -1,5 +1,6 @@
 import type { ImageMetadata } from 'astro';
 import immo from '../assets/divisions/immo.jpg';
+import personnageImmo from '../assets/divisions/immo-personnage.webp';
 import food from '../assets/divisions/fast-food.jpg';
 import personnageFood from '../assets/divisions/fast-food-personnage.webp';
 import cosmetic from '../assets/divisions/cosmetic.jpg';
@@ -42,6 +43,10 @@ export const divisions: Division[] = [
     secteur: 'Immobilier',
     image: immo,
     alt: 'Maquette d’un immeuble blanc à balcons et d’une petite maison au toit orange, sur fond bleu',
+    personnage: {
+      image: personnageImmo,
+      alt: 'Le personnage de Yomi Immo : un agent souriant en costume bleu qui montre des clés',
+    },
     accroche: 'Donnez plus de visibilité à vos biens immobiliers grâce à des contenus visuels professionnels et attractifs.',
     specialite: 'Communication immobilière et promotion de biens',
     resume: 'Pour présenter vos biens sous leur meilleur jour et attirer l’attention des acheteurs et des locataires.',
