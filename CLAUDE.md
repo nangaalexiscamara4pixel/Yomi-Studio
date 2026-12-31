@@ -26,7 +26,7 @@ Fait : toutes les sections, les quatre pages de division, le formulaire vers Wha
 Reste à faire :
 
 1. Vidéos de Yomi Immo (aucune fournie pour l'instant ; son personnage est déjà en place).
-2. E-mail (orthographe à confirmer par le client) et liens Facebook, Instagram, TikTok dans `src/contenu/site.ts`. Les deux numéros, LinkedIn et le portfolio sont en place.
+2. Liens Facebook, Instagram et TikTok dans `src/contenu/site.ts`. Les deux numéros, l'e-mail, LinkedIn et le portfolio sont en place.
 3. Logo et couleurs définitifs.
 4. Test sur un vrai téléphone, dont l'envoi d'un message WhatsApp.
 
@@ -38,7 +38,7 @@ Reste à faire :
 
 ## Précautions
 
-- Git : l'adresse d'auteur est l'adresse anonyme GitHub, réglée dans ce dépôt. Ne pas publier l'e-mail personnel.
+- Git : l'adresse d'auteur est l'adresse anonyme GitHub, réglée dans ce dépôt. Ne pas mettre l'e-mail personnel dans les commits (le client a accepté de l'afficher sur le site).
 - Vérifier l'espace disque avant de convertir des vidéos : le disque C: a été saturé pendant le projet.
 - `python` ne répond pas dans Git Bash sur cet ordinateur : utiliser Node.
 - `npm run dev` signale les informations manquantes ; `npm run check` doit rester à 0 erreur.

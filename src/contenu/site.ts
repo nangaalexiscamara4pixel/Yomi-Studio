@@ -14,7 +14,7 @@ export const site = {
   autresNumeros: ['+40 757 256 574'],
 
   /** Adresse e-mail professionnelle. */
-  email: '',
+  email: 'nangaalexiscamara4@gmail.com',
 
   /** Liens complets, ex. 'https://www.facebook.com/votre-page' */
   reseaux: {
