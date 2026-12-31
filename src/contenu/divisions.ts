@@ -156,7 +156,7 @@ export const divisions: Division[] = [
     alt: 'Pile de livres surmontée d’une toque de diplômé, avec crayons et pomme, sur fond vert',
     personnage: {
       image: personnageSchool,
-      alt: 'Le personnage de Yomi Skool : un présentateur souriant en gilet orange, la main tendue',
+      alt: 'Le personnage de Yomi Skool : un présentateur souriant en gilet orange, un ordinateur portable à la main',
     },
     accroche: 'Transformez vos connaissances en contenus éducatifs clairs, créatifs et engageants.',
     specialite: 'Contenus éducatifs et formation',
