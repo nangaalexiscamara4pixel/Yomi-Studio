@@ -31,8 +31,9 @@ import { divisions } from '../contenu/divisions';
   article:nth-of-type(even) { grid-template-columns: 1fr 46%; }
   article:nth-of-type(even) .visuel { order: 2; }
   .visuel { width: 100%; height: 100%; min-height: 38rem; max-height: 46rem; object-fit: cover; object-position: 50% 78%; }
-  .texte { align-self: center; padding: clamp(2.5rem, 5vw, 5rem) clamp(1.5rem, 6vw, 7rem); }
-  h3 { font-size: clamp(2.6rem, 6vw, 5.4rem); font-weight: 760; letter-spacing: -.04em; line-height: .95; }
+  .texte { container-type: inline-size; align-self: center; padding: clamp(2.5rem, 5vw, 5rem) clamp(1.5rem, 6vw, 7rem); }
+  /* Le nom tient sur une ligne, à la même taille pour les quatre divisions. */
+  h3 { white-space: nowrap; font-size: min(5.4rem, 10.5cqi); font-weight: 760; letter-spacing: -.04em; line-height: .95; }
   .accroche { margin-top: 1.4rem; font-size: clamp(1.15rem, 1.6vw, 1.45rem); line-height: 1.4; max-width: 34rem; }
   .texte ul { display: grid; grid-template-columns: 1fr 1fr; gap: 0 2rem; margin: 1.8rem 0 2.2rem; max-width: 42rem; }
   .texte li { padding-block: .65rem; border-top: 1px solid rgb(42 11 24 / .22); font-weight: 500; line-height: 1.35; }

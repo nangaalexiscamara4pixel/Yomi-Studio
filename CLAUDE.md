@@ -12,6 +12,7 @@ Site vitrine commercial en français (Astro, statique). Le mode d'emploi est dan
 - Pas de promesse médicale ni de résultat garanti pour les cosmétiques.
 - Une démonstration est toujours étiquetée comme telle.
 - Priorité au mobile. WhatsApp est le canal de conversion principal.
+- Noms choisis par le client : « Yomi Cosmetique » et « Yomi Skool » (les identifiants internes restent `cosmetic` et `school`). Le nom d'une division tient toujours sur une ligne.
 - Tout le contenu reste dans `src/contenu/`, les couleurs dans `src/styles/tokens.css`.
 
 ## Direction artistique
@@ -20,7 +21,7 @@ Un plateau de studio : quatre fonds papier colorés, un par division, suspendus 
 
 ## État au 31 décembre 2026
 
-Fait : toutes les sections, les quatre pages de division, le formulaire vers WhatsApp, le numéro WhatsApp, et les vidéos réelles avec personnage de Yomi Cosmetic (4), Yomi Fast Food (3) et Yomi School (3, nombre choisi par le client).
+Fait : toutes les sections, les quatre pages de division, le formulaire vers WhatsApp, le numéro WhatsApp, et les vidéos réelles avec personnage de Yomi Cosmetique (4), Yomi Fast Food (3) et Yomi Skool (3, nombre choisi par le client).
 
 Reste à faire :
 
@@ -29,7 +30,7 @@ Reste à faire :
 3. Logo et couleurs définitifs.
 4. Test sur un vrai téléphone, dont l'envoi d'un message WhatsApp.
 
-## Ajouter une division réelle (méthode suivie pour Cosmetic)
+## Ajouter une division réelle (méthode suivie pour Cosmetique)
 
 - Vidéos : convertir en 720 × 1280, H.264, environ 1 Mbit/s, son AAC 96 kbit/s, « faststart ». Ranger la vidéo et un aperçu WebP dans `public/videos/`, puis ajouter les entrées dans `src/contenu/realisations.ts`. Ne jamais modifier les originaux.
 - Personnage : détourer le fond vert, enregistrer en WebP transparent dans `src/assets/divisions/`, puis remplir le champ `personnage` de la division dans `src/contenu/divisions.ts`.

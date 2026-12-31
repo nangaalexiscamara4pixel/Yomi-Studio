@@ -28,7 +28,7 @@ export const realisations: Realisation[] = [
     titre: 'La beauté commence avec vous',
     video: '/videos/cosmetic-la-beaute-commence.mp4',
     apercu: '/videos/cosmetic-la-beaute-commence.webp',
-    description: 'Présentation de l’univers Yomi Cosmétique',
+    description: 'Présentation de l’univers Yomi Cosmetique',
   },
   {
     division: 'cosmetic',
@@ -104,6 +104,6 @@ export const afficherDemonstrations = true;
 export const demonstrations: Record<DivisionId, { titre: string; video: string }> = {
   immo: { titre: 'Emplacement vidéo Yomi Immo', video: '/videos/demo-immo.mp4' },
   'fast-food': { titre: 'Emplacement vidéo Yomi Fast Food', video: '/videos/demo-fast-food.mp4' },
-  cosmetic: { titre: 'Emplacement vidéo Yomi Cosmetic', video: '/videos/demo-cosmetic.mp4' },
-  school: { titre: 'Emplacement vidéo Yomi School', video: '/videos/demo-school.mp4' },
+  cosmetic: { titre: 'Emplacement vidéo Yomi Cosmetique', video: '/videos/demo-cosmetic.mp4' },
+  school: { titre: 'Emplacement vidéo Yomi Skool', video: '/videos/demo-school.mp4' },
 };

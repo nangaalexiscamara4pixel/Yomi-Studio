@@ -111,15 +111,15 @@ export const divisions: Division[] = [
   },
   {
     id: 'cosmetic',
-    slug: 'yomi-cosmetic',
-    nom: 'Yomi Cosmetic',
-    court: 'Cosmetic',
+    slug: 'yomi-cosmetique',
+    nom: 'Yomi Cosmetique',
+    court: 'Cosmetique',
     secteur: 'Cosmétique',
     image: cosmetic,
     alt: 'Flacon compte-gouttes, pot de crème et tube de soin sur un podium rose',
     personnage: {
       image: personnageCosmetic,
-      alt: 'Le personnage de Yomi Cosmétique : une femme souriante au bandeau orange et à la robe violette',
+      alt: 'Le personnage de Yomi Cosmetique : une femme souriante au bandeau orange et à la robe violette',
     },
     accroche: 'Faites rayonner votre marque avec des contenus créatifs qui valorisent vos produits.',
     specialite: 'Communication beauté et soins personnels',
@@ -141,22 +141,22 @@ export const divisions: Division[] = [
     messageWhatsApp:
       'Bonjour Yomi Studio, je souhaite valoriser mes produits cosmétiques grâce à des contenus publicitaires. Pourrions-nous discuter de mon besoin ?',
     seo: {
-      titre: 'Yomi Cosmetic | Publicité cosmétique, vidéos et visuels beauté',
+      titre: 'Yomi Cosmetique | Publicité cosmétique, vidéos et visuels beauté',
       description:
         'Publicité cosmétique : vidéos produits, visuels promotionnels et réseaux sociaux pour boutiques et marques de beauté en Guinée et en Afrique francophone.',
     },
   },
   {
     id: 'school',
-    slug: 'yomi-school',
-    nom: 'Yomi School',
-    court: 'School',
+    slug: 'yomi-skool',
+    nom: 'Yomi Skool',
+    court: 'Skool',
     secteur: 'Éducation / Formation',
     image: school,
     alt: 'Pile de livres surmontée d’une toque de diplômé, avec crayons et pomme, sur fond vert',
     personnage: {
       image: personnageSchool,
-      alt: 'Le personnage de Yomi School : un présentateur souriant en gilet orange, la main tendue',
+      alt: 'Le personnage de Yomi Skool : un présentateur souriant en gilet orange, la main tendue',
     },
     accroche: 'Transformez vos connaissances en contenus éducatifs clairs, créatifs et engageants.',
     specialite: 'Contenus éducatifs et formation',
@@ -178,7 +178,7 @@ export const divisions: Division[] = [
     messageWhatsApp:
       'Bonjour Yomi Studio, je suis intéressé(e) par vos services de création de contenus éducatifs et de formation. J’aimerais avoir plus d’informations.',
     seo: {
-      titre: 'Yomi School | Création de contenus éducatifs et vidéos de formation',
+      titre: 'Yomi Skool | Création de contenus éducatifs et vidéos de formation',
       description:
         'Création de contenus éducatifs : vidéos pédagogiques, supports visuels et présentation de formations. En Guinée et à distance en Afrique francophone.',
     },

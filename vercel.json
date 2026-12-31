@@ -3,6 +3,10 @@
   "framework": "astro",
   "cleanUrls": true,
   "trailingSlash": false,
+  "redirects": [
+    { "source": "/yomi-cosmetic", "destination": "/yomi-cosmetique", "permanent": true },
+    { "source": "/yomi-school", "destination": "/yomi-skool", "permanent": true }
+  ],
   "headers": [
     {
       "source": "/(.*)",
