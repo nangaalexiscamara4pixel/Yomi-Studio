@@ -1,0 +1,11 @@
+---
+/** Titre de section sur une ligne ; sur téléphone, il se coupe proprement après la virgule. */
+interface Props { texte: string }
+const [debut, ...suite] = Astro.props.texte.split(/(?<=,) /);
+---
+<div class="titre-ligne"><h2><span>{debut}</span>{suite.length > 0 && <Fragment>{' '}<span>{suite.join(' ')}</span></Fragment>}</h2></div>
+<style>
+  .titre-ligne { container-type: inline-size; }
+  h2 { white-space: nowrap; font-size: min(3.75rem, 4.6cqi); }
+  @media (max-width: 52rem) { h2 { font-size: min(3rem, 7.7cqi); } span { display: block; } }
+</style>

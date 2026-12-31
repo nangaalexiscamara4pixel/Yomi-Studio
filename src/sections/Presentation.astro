@@ -20,10 +20,10 @@ const { titre, paragraphes, facons } = textes.presentation;
 <style>
   .haut { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(1.5rem, 5vw, 6rem); }
   .prose { display: grid; gap: 1.2rem; font-size: clamp(1.1rem, 1.4vw, 1.28rem); line-height: 1.55; }
-  .facons { display: grid; grid-template-columns: 1fr 1fr; margin-top: clamp(3rem, 6vw, 5.5rem); background: var(--brume); }
-  .facons div { padding: clamp(1.6rem, 3.5vw, 3.2rem); }
-  .facons div + div { border-left: 1px solid var(--trait); }
-  h3 { font-size: clamp(1.4rem, 2.4vw, 2.1rem); }
+  .facons { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1rem, 2.2vw, 2rem); margin-top: clamp(3rem, 6vw, 5.5rem); }
+  .facons div { container-type: inline-size; padding: clamp(1.4rem, 3vw, 2.8rem); background: var(--brume); border-radius: var(--rayon); }
+  /* Les deux titres tiennent sur une ligne, à la même taille. */
+  h3 { white-space: nowrap; font-size: min(2.1rem, 6.05cqi); }
   .facons p { margin-top: .9rem; max-width: 30rem; color: var(--texte-doux); }
   ul { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; margin-top: 2.5rem; }
   a { display: grid; gap: .15rem; text-decoration: none; height: 100%; align-content: start; }
@@ -33,7 +33,7 @@ const { titre, paragraphes, facons } = textes.presentation;
   span { color: var(--texte-doux); font-size: .98rem; line-height: 1.4; }
   @media (max-width: 52rem) {
     .haut, .facons { grid-template-columns: 1fr; }
-    .facons div + div { border-left: 0; border-top: 1px solid var(--trait); }
+    h3 { font-size: min(1.9rem, 6.6cqi); font-stretch: 100%; }
     ul { grid-template-columns: 1fr 1fr; }
   }
 </style>
