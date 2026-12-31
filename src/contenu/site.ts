@@ -7,8 +7,11 @@
 export const site = {
   nom: 'Yomi Studio',
 
-  /** Numéro WhatsApp au format international, ex. '+224 6XX XX XX XX'. */
+  /** Numéro WhatsApp principal, au format international : tous les boutons et le formulaire l'utilisent. */
   whatsapp: '+224 610 32 44 03',
+
+  /** Autres numéros WhatsApp, affichés dans la section Contact et le pied de page. */
+  autresNumeros: ['+40 757 256 574'],
 
   /** Adresse e-mail professionnelle. */
   email: '',
@@ -18,7 +21,8 @@ export const site = {
     Facebook: '',
     Instagram: '',
     TikTok: '',
-    LinkedIn: '',
+    LinkedIn: 'https://www.linkedin.com/in/nanga-alexis-camara-292045242',
+    Portfolio: 'https://portfolio-nanga.vercel.app/',
   },
 
   /** Adresse du site une fois en ligne, ex. 'https://www.votre-domaine.com' */

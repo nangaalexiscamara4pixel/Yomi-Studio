@@ -2,7 +2,7 @@
 import Logo from './Logo.astro';
 import Reseaux from './Reseaux.astro';
 import { divisions } from '../contenu/divisions';
-import { lienWhatsApp } from '../contenu/whatsapp';
+import { lienVers, numeros } from '../contenu/whatsapp';
 import { site } from '../contenu/site';
 ---
 <footer class="nuit">
@@ -17,7 +17,7 @@ import { site } from '../contenu/site';
         <li><a href="/#services">Services</a></li><li><a href="/#realisations">Réalisations</a></li><li><a href="/#offres">Offres</a></li><li><a href="/#faq">Questions fréquentes</a></li>
       </ul></nav>
       <div><h2>Contact</h2><ul>
-        <li><a href={lienWhatsApp()} target="_blank" rel="noopener">WhatsApp</a></li>
+        {numeros.map((n) => <li><a class="numero" href={lienVers(n)} target="_blank" rel="noopener"><span class="visuellement-cache">WhatsApp : </span>{n}</a></li>)}
         <li><a href="/#contact">Demander un devis</a></li>
         {site.email && <li><a href={`mailto:${site.email}`}>{site.email}</a></li>}
       </ul><Reseaux /></div>
@@ -31,6 +31,7 @@ import { site } from '../contenu/site';
   .signature p { max-width: 24rem; margin-top: 1.1rem; color: var(--texte-doux-nuit); }
   h2 { font-size: 1rem; letter-spacing: 0; font-stretch: 100%; margin-bottom: .6rem; }
   li a { display: inline-block; padding-block: .4rem; color: var(--texte-doux-nuit); text-decoration: none; overflow-wrap: anywhere; }
+  .numero { white-space: nowrap; }
   li a:hover { color: var(--blanc); text-decoration: underline; text-underline-offset: .3em; }
   .bas { margin-top: 3.5rem; padding-top: 1.5rem; padding-right: 4rem; border-top: 1px solid var(--trait-nuit); font-size: .92rem; color: var(--texte-doux-nuit); }
   @media (max-width: 56rem) { .grille { grid-template-columns: 1fr 1fr; } .signature { grid-column: 1 / -1; } }

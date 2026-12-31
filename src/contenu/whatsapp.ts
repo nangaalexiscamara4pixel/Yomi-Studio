@@ -12,5 +12,10 @@ export const numeroValide = /^\d{8,15}$/.test(numero);
  * message prêt, mais c'est le visiteur qui doit choisir le destinataire.
  */
 export const baseWhatsApp = `https://wa.me/${numeroValide ? numero : ''}`;
+/** Tous les numéros à afficher, le principal en premier. */
+export const numeros = [site.whatsapp, ...site.autresNumeros].filter(Boolean);
+export const lienVers = (n: string, message: string = messageGeneral) =>
+  `https://wa.me/${n.replace(/\D/g, '').replace(/^00/, '')}?text=${encodeURIComponent(message)}`;
+
 export const lienWhatsApp = (message: string = messageGeneral) =>
   `${baseWhatsApp}?text=${encodeURIComponent(message)}`;

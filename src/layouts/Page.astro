@@ -14,7 +14,8 @@ interface Props { titre: string; description: string; message?: string; donnees?
 const { titre, description, message, donnees = [], indexer = true } = Astro.props;
 const canonique = new URL(Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '/'), Astro.site).href;
 const partage = new URL('/partage.jpg', Astro.site).href;
-const profils = Object.values(site.reseaux).filter(Boolean);
+// Profils de l'entreprise pour Google : ni portfolio, ni profil LinkedIn personnel (/in/).
+const profils = Object.entries(site.reseaux).filter(([nom, url]) => url && nom !== 'Portfolio' && !url.includes('linkedin.com/in/')).map(([, url]) => url);
 const entreprise = {
   '@context': 'https://schema.org',
   '@type': 'ProfessionalService',

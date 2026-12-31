@@ -26,7 +26,7 @@ Fait : toutes les sections, les quatre pages de division, le formulaire vers Wha
 Reste à faire :
 
 1. Vidéos de Yomi Immo (aucune fournie pour l'instant ; son personnage est déjà en place).
-2. E-mail et liens des réseaux sociaux dans `src/contenu/site.ts`.
+2. E-mail (orthographe à confirmer par le client) et liens Facebook, Instagram, TikTok dans `src/contenu/site.ts`. Les deux numéros, LinkedIn et le portfolio sont en place.
 3. Logo et couleurs définitifs.
 4. Test sur un vrai téléphone, dont l'envoi d'un message WhatsApp.
 
