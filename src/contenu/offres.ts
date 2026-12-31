@@ -1,5 +1,7 @@
 export interface Offre {
   nom: string;
+  /** Prix affiché en grand, ou une formule comme « On en parle ». */
+  prix: string;
   pour: string;
   intro: string;
   contenu: string[];
@@ -7,28 +9,31 @@ export interface Offre {
   messageWhatsApp: string;
 }
 
-/** Aucun prix affiché : les tarifs sont communiqués dans le devis. */
+/** Prix fixés par le client le 31 décembre 2026. */
 export const offres: Offre[] = [
   {
     nom: 'Pack Création publicitaire',
+    prix: '250 000 GNF',
     pour: 'Vous voulez des contenus, et vous les publiez vous-même.',
-    intro: 'Selon votre devis :',
-    contenu: ['Vidéos publicitaires', 'Visuels', 'Fichiers livrés prêts à publier', 'Adaptation à votre besoin'],
-    bouton: 'Commander une vidéo publicitaire',
+    intro: 'Ce pack comprend :',
+    contenu: ['1 vidéo par jour, 5 jours par semaine', 'Réseau social : Facebook ou TikTok', 'Visuels', 'Fichiers livrés prêts à publier', 'Adaptation à votre besoin'],
+    bouton: 'Commander ce pack',
     messageWhatsApp:
-      'Bonjour Yomi Studio, je suis intéressé(e) par le Pack Création publicitaire. J’aimerais commander une vidéo publicitaire et recevoir un devis.',
+      'Bonjour Yomi Studio, je suis intéressé(e) par le Pack Création publicitaire à 250 000 GNF (1 vidéo par jour, 5 jours par semaine). J’aimerais le commander et en savoir plus.',
   },
   {
     nom: 'Pack Communication digitale',
+    prix: '500 000 GNF',
     pour: 'Vous voulez aller plus loin et déléguer votre présence en ligne.',
-    intro: 'Selon les besoins définis ensemble :',
-    contenu: ['Vidéos, visuels et publications', 'Gestion des pages et comptes', 'Programmation et publication', 'Messages et commentaires', 'Publicités sponsorisées'],
-    bouton: 'Demander un accompagnement',
+    intro: 'Ce pack comprend :',
+    contenu: ['2 vidéos par jour, 5 jours par semaine', 'Réseaux sociaux : Facebook et TikTok', 'Visuels et publications', 'Gestion des pages et comptes', 'Programmation et publication', 'Messages et commentaires'],
+    bouton: 'Commander ce pack',
     messageWhatsApp:
-      'Bonjour Yomi Studio, je suis intéressé(e) par le Pack Communication digitale. J’aimerais être accompagné(e) pour mes réseaux sociaux et recevoir une proposition.',
+      'Bonjour Yomi Studio, je suis intéressé(e) par le Pack Communication digitale à 500 000 GNF (2 vidéos par jour, 5 jours par semaine). J’aimerais le commander et en savoir plus.',
   },
   {
     nom: 'Solutions sur mesure',
+    prix: 'On en parle',
     pour: 'Votre entreprise, marque ou organisation a un besoin spécifique.',
     intro: 'Défini après un échange :',
     contenu: ['Analyse de votre besoin', 'Prestation composée pour vous', 'Proposition commerciale dédiée'],

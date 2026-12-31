@@ -21,6 +21,6 @@ export const faq = [
   },
   {
     question: 'Est-ce que les prix sont fixes ?',
-    reponse: 'Les tarifs dépendent du type de contenu, du volume de travail et du niveau d’accompagnement souhaité. Contactez Yomi Studio pour obtenir un devis adapté.',
+    reponse: 'Le Pack Création publicitaire est à 250 000 GNF et le Pack Communication digitale à 500 000 GNF. Pour une solution sur mesure, le tarif dépend du type de contenu, du volume de travail et du niveau d’accompagnement souhaité : contactez-nous pour en parler.',
   },
 ];

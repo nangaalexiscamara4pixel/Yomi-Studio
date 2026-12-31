@@ -12,6 +12,7 @@ Site vitrine commercial en français (Astro, statique). Le mode d'emploi est dan
 - Pas de promesse médicale ni de résultat garanti pour les cosmétiques.
 - Une démonstration est toujours étiquetée comme telle.
 - Priorité au mobile. WhatsApp est le canal de conversion principal.
+- Prix donnés par le client (dans `src/contenu/offres.ts`, repris dans `faq.ts`) : 250 000 GNF et 500 000 GNF. La période (semaine ou mois) reste à confirmer.
 - Noms choisis par le client : « Yomi Cosmetique » et « Yomi Skool » (les identifiants internes restent `cosmetic` et `school`). Le nom d'une division tient toujours sur une ligne.
 - Tout le contenu reste dans `src/contenu/`, les couleurs dans `src/styles/tokens.css`.
 
